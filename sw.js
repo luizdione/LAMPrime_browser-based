@@ -1,9 +1,9 @@
 /* LAMPrime — service worker (offline-first PWA).
    Caches the app shell so LAMPrime works with no network after the first visit. */
-const CACHE = 'lamprime-v2.0.1';
+const CACHE = 'lamprime-v2.0.2';
 const CORE = [
   './', './index.html', './LAMPrime.html', './LAMPrime_en.html',
-  './app.js', './styles.css', './install_LAMPrime.html', './manifest.webmanifest',
+  './app.js', './styles.css', './styles.css?v=20261223w', './install_LAMPrime.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
   './icons/apple-touch-icon-180.png', './icons/favicon-32.png'
 ];
