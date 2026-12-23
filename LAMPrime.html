@@ -71,27 +71,34 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="LAMPrime">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="stylesheet" href="styles.css?v=20261223w">
+  <link rel="stylesheet" href="styles.css?v=20261223v2">
 </head>
 <body>
-  <div class="lw-container" role="application" aria-label="LAMPrime — LAMP Primer Designer">
-    <header class="lw-header">
-      <div class="lw-brand" style="justify-content: space-between; width:100%">
-        <div style="display:flex; align-items:center; gap:12px;">
-          <div class="lw-logo" aria-hidden="true">L</div>
-          <div class="lw-title">
-            <h1 id="appTitle">LAMPrime</h1>
-          </div>
-        </div>
-        <a id="langToggle" class="lw-btn" href="LAMPrime_en.html" title="Switch to English" role="button">English Version</a>
+  <header class="app-topbar">
+    <div class="brand-group">
+      <img class="logo-ifrj" src="../../static/img/logo-ifrj.png" alt="IFRJ" onerror="this.style.display='none';document.getElementById('logoFallback').style.display='flex';">
+      <div id="logoFallback" class="logo-mark" style="display:none;">🧬</div>
+      <div class="brand-title">
+        <span class="eyebrow">Laboratório de Genética Molecular · IFRJ</span>
+        <h1 class="name" id="appTitle">LAMPrime <span class="version-badge">v2.0</span></h1>
       </div>
-      <nav class="lw-tabs" role="tablist" aria-label="LAMPrime sections">
-        <button class="lw-tab is-active" role="tab" aria-selected="true" aria-controls="tab-entrada" id="tabbtn-entrada" data-i18n="tab.input">Entrada</button>
-        <button class="lw-tab" role="tab" aria-selected="false" aria-controls="tab-param" id="tabbtn-param" data-i18n="tab.params">Parâmetros</button>
-        <button class="lw-tab" role="tab" aria-selected="false" aria-controls="tab-res" id="tabbtn-res" data-i18n="tab.results">Resultados</button>
-        <button class="lw-tab" role="tab" aria-selected="false" aria-controls="tab-espec" id="tabbtn-espec" data-i18n="tab.spec">Especificidade</button>
-      </nav>
-    </header>
+    </div>
+    <div class="topbar-actions">
+      <div class="lang-switch" role="group" aria-label="Idioma / Language">
+        <span class="lang-btn active" aria-current="page">🇧🇷 Português</span>
+        <a class="lang-btn" href="LAMPrime_en.html" title="Switch to English">🇺🇸 English</a>
+      </div>
+      <a class="topbar-portal-btn" href="../../index.html">← Portal LGM</a>
+    </div>
+  </header>
+
+  <div class="lw-container" role="application" aria-label="LAMPrime — LAMP Primer Designer">
+    <nav class="lw-tabs" role="tablist" aria-label="LAMPrime sections">
+      <button class="lw-tab is-active" role="tab" aria-selected="true" aria-controls="tab-entrada" id="tabbtn-entrada" data-i18n="tab.input">Entrada</button>
+      <button class="lw-tab" role="tab" aria-selected="false" aria-controls="tab-param" id="tabbtn-param" data-i18n="tab.params">Parâmetros</button>
+      <button class="lw-tab" role="tab" aria-selected="false" aria-controls="tab-res" id="tabbtn-res" data-i18n="tab.results">Resultados</button>
+      <button class="lw-tab" role="tab" aria-selected="false" aria-controls="tab-espec" id="tabbtn-espec" data-i18n="tab.spec">Especificidade</button>
+    </nav>
 
     <main class="lw-main">
       <!-- Entrada -->
@@ -450,9 +457,17 @@
     </footer>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=20261223v2"></script>
   <script>
-    if ('serviceWorker' in navigator) { addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{})); }
+    if ('serviceWorker' in navigator) {
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!refreshing) { refreshing = true; window.location.reload(); }
+      });
+      addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js?v=20261223v2').then((reg) => reg.update()).catch(() => {});
+      });
+    }
     let __dp;
     addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault(); __dp = e;

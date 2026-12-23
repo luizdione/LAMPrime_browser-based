@@ -1,9 +1,11 @@
-/* LAMPrime — service worker (offline-first PWA).
-   Caches the app shell so LAMPrime works with no network after the first visit. */
-const CACHE = 'lamprime-v2.0.2';
+/* LAMPrime — service worker (network-first with offline cache fallback).
+   Always serves fresh HTML/CSS/JS when online so UI updates appear immediately,
+   falling back to cache when offline. */
+const CACHE = 'lamprime-v2.1.0';
 const CORE = [
   './', './index.html', './LAMPrime.html', './LAMPrime_en.html',
-  './app.js', './styles.css', './styles.css?v=20261223w', './install_LAMPrime.html', './manifest.webmanifest',
+  './app.js', './styles.css', './styles.css?v=20261223v2', './app.js?v=20261223v2',
+  './install_LAMPrime.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
   './icons/apple-touch-icon-180.png', './icons/favicon-32.png'
 ];
@@ -25,10 +27,12 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   e.respondWith(
-    caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-      const copy = res.clone();
-      caches.open(CACHE).then((c) => { try { c.put(req, copy); } catch (_) {} });
+    fetch(req).then((res) => {
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => { try { c.put(req, copy); } catch (_) {} });
+      }
       return res;
-    }).catch(() => caches.match('./LAMPrime_en.html')))
+    }).catch(() => caches.match(req).then((hit) => hit || caches.match('./LAMPrime_en.html')))
   );
 });
