@@ -1327,6 +1327,13 @@
   // ===================================================================
   function applyLang(lang) {
     LANG = (lang === 'en') ? 'en' : 'pt';
+    try {
+      localStorage.setItem('lamprime_lang', LANG);
+      localStorage.setItem('lgm_idioma', LANG);
+    } catch (e) {}
+    qsa('a.topbar-portal-btn').forEach(a => {
+      a.setAttribute('href', '../../index.html?lang=' + LANG);
+    });
     const D = L();
     qsa('[data-i18n]').forEach(el => { const k=el.getAttribute('data-i18n'); if (typeof D[k]==='string') el.textContent = D[k]; });
     qsa('[data-i18n-html]').forEach(el => { const k=el.getAttribute('data-i18n-html'); if (typeof D[k]==='string') el.innerHTML = D[k]; });

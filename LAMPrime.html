@@ -71,7 +71,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="LAMPrime">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="stylesheet" href="styles.css?v=20261223v2">
+  <link rel="stylesheet" href="styles.css?v=20261223v3">
 </head>
 <body>
   <header class="app-topbar">
@@ -457,7 +457,7 @@
     </footer>
   </div>
 
-  <script src="app.js?v=20261223v2"></script>
+  <script src="app.js?v=20261223v3"></script>
   <script>
     if ('serviceWorker' in navigator) {
       let refreshing = false;
@@ -465,7 +465,7 @@
         if (!refreshing) { refreshing = true; window.location.reload(); }
       });
       addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js?v=20261223v2').then((reg) => reg.update()).catch(() => {});
+        navigator.serviceWorker.register('sw.js?v=20261223v3').then((reg) => reg.update()).catch(() => {});
       });
     }
     let __dp;

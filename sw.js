@@ -1,10 +1,10 @@
 /* LAMPrime — service worker (network-first with offline cache fallback).
    Always serves fresh HTML/CSS/JS when online so UI updates appear immediately,
    falling back to cache when offline. */
-const CACHE = 'lamprime-v2.1.0';
+const CACHE = 'lamprime-v2.1.1';
 const CORE = [
   './', './index.html', './LAMPrime.html', './LAMPrime_en.html',
-  './app.js', './styles.css', './styles.css?v=20261223v2', './app.js?v=20261223v2',
+  './app.js', './styles.css', './styles.css?v=20261223v3', './app.js?v=20261223v3',
   './install_LAMPrime.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
   './icons/apple-touch-icon-180.png', './icons/favicon-32.png'
